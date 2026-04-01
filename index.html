@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Saya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+</head>
+
+<audio id="bg-music" loop>
+    <source src="music/music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let music = document.getElementById("bg-music");
+
+document.addEventListener("click", function () {
+    music.play();
+}, { once: true });
+</script>
+
+
+
+<script>
+document.addEventListener("click", function(e) {
+
+    for (let i = 0; i < 1; i++) {
+        const ripple = document.createElement("span");
+        ripple.classList.add("wave");
+
+        ripple.style.left = e.clientX + "px";
+        ripple.style.top = e.clientY + "px";
+
+        ripple.style.animationDelay = (i * 0.15) + "s";
+
+        document.body.appendChild(ripple);
+
+        setTimeout(() => {
+            ripple.remove();
+        }, 1200);
+    }
+
+});
+</script>
+
+
+<body>
+
+
+    <div class="music-particles"></div>
+
+<script>
+const container = document.querySelector(".music-particles");
+
+function createNote() {
+    const note = document.createElement("div");
+    note.classList.add("note");
+
+    const notes = ["♪", "♫", "♩", "♬"];
+    note.innerText = notes[Math.floor(Math.random() * notes.length)];
+
+    note.style.left = Math.random() * 100 + "vw";
+    note.style.fontSize = (20 + Math.random() * 20) + "px";
+
+    container.appendChild(note);
+
+    setTimeout(() => {
+        note.remove();
+    }, 5000);
+}
+
+setInterval(createNote, 500);
+</script>
+
+
+    <!-- HEADER -->
+    <header>
+        <h1 class="logo">My Portfolio</h1>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#illustration">Illustration</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="box">
+
+            <!-- FOTO PROFIL -->
+        <img src="profile.jpg" class="profile-img">
+            <h2>About Me</h2>
+            <p>Saya adalah Guweiz, seorang ilustrator digital yang berfokus pada penciptaan karakter emosional dengan sentuhan sinematik. Karya-karya saya banyak terinspirasi dari kehidupan sehari-hari, suasana kota modern, serta estetika cyberpunk yang dipadukan dengan nuansa realistis dan anime.</p>
+            <p>Saya dikenal karena penggunaan pencahayaan yang dramatis, palet warna yang kuat, dan ekspresi karakter yang mampu menyampaikan cerita tanpa banyak kata. Melalui setiap ilustrasi, saya berusaha menangkap momen kecil,kesepian, harapan, atau refleksi diri dan mengubahnya menjadi visual yang terasa hidup.</p>
+            <p>Bagi saya, seni bukan hanya tentang teknik, tetapi tentang menyampaikan perasaan. Setiap garis dan warna adalah cara untuk terhubung dengan orang lain, menciptakan dunia yang bisa dirasakan, bukan hanya dilihat.</p>
+        </div>
+    </section>
+
+    <!-- ILLUSTRATION -->
+    <section id="illustration">
+    <h2>My Works</h2>
+
+    <div class="gallery">
+        <img src="img1.jpg" onclick="openImage(0)">
+        <img src="img2.jpg" onclick="openImage(1)">
+        <img src="img3.jpg" onclick="openImage(2)">
+        <img src="img4.jpg" onclick="openImage(3)">
+        <img src="img5.jpg" onclick="openImage(4)">
+        <img src="img6.jpg" onclick="openImage(5)">
+        <img src="img7.jpg" onclick="openImage(6)">
+        <img src="img8.jpg" onclick="openImage(7)">
+        <img src="img9.jpg" onclick="openImage(8)">
+    </div>
+</section>
+
+<!-- ✅ PINDAHKAN KE SINI (di luar section) -->
+<div id="popup">
+    <span class="close" onclick="closeImage()">×</span>
+
+    <button class="prev" onclick="prevImage()">❮</button>
+    <img id="popup-img">
+    <button class="next" onclick="nextImage()">❯</button>
+</div>
+
+<!-- SCRIPT -->
+<script>
+let images = [
+    "img1.jpg",
+    "img2.jpg",
+    "img3.jpg",
+    "img4.jpg",
+    "img5.jpg",
+    "img6.jpg",
+    "img7.jpg",
+    "img8.jpg",
+    "img9.jpg"
+];
+
+let currentIndex = 0;
+
+function openImage(index) {
+    currentIndex = index;
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("popup-img").src = images[currentIndex];
+}
+
+function closeImage() {
+    document.getElementById("popup").style.display = "none";
+}
+
+function nextImage() {
+    currentIndex = (currentIndex + 1) % images.length;
+    document.getElementById("popup-img").src = images[currentIndex];
+}
+
+function prevImage() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    document.getElementById("popup-img").src = images[currentIndex];
+}
+</script>
+    </section>
+
+
+
+
+
+    <!-- CONTACT -->
+    <section id="contact">
+    <div class="box">
+        <h2>Contact</h2>
+
+        <div class="contact-item">
+    <i class="fa-solid fa-envelope"></i>
+    <a href="mailto:Guweiz@email.com">Guweiz@email.com</a>
+</div>
+
+<div class="contact-item">
+    <i class="fa-brands fa-instagram"></i>
+    <a href="https://instagram.com/Guweiz" target="_blank">
+        Guweiz
+    </a>
+</div>
+
+<div class="contact-item">
+    <i class="fa-brands fa-x-twitter"></i>
+    <a href="https://x.com/ttguweiz" target="_blank">
+        ttguweiz
+    </a>
+</div>
+
+    </div>
+</section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 My Portfolio</p>
+    </footer>
+
+</body>
+</html>
